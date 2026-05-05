@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Fraud Detection System - Login</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body {
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(-45deg,#141e30,#243b55,#0f2027,#2c5364);
+    background-size:400% 400%;
+    animation: gradientMove 10s ease infinite;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+@keyframes gradientMove {
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.glass {
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(15px);
+    border-radius:20px;
+    padding:40px;
+    width:350px;
+    text-align:center;
+    box-shadow:0 8px 32px rgba(0,0,0,0.5);
+    animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+h3 {
+    margin-bottom:10px;
+    font-weight:600;
+}
+
+.title {
+    font-size:14px;
+    color:#00ffc8;
+    margin-bottom:20px;
+}
+
+input {
+    background:rgba(255,255,255,0.1)!important;
+    border:none!important;
+    color:white!important;
+}
+
+input::placeholder {
+    color:#ccc;
+}
+
+button {
+    background:#00ffc8!important;
+    border:none;
+    font-weight:bold;
+}
+
+button:hover {
+    background:#00d4a7!important;
+}
+
+a {
+    text-decoration:none;
+    color:#ccc;
+}
+
+a:hover {
+    color:#00ffc8;
+}
+</style>
+</head>
+
+<body>
+
+<div class="glass">
+
+<h3>💳 Fraud Detection</h3>
+<div class="title">Real-Time Monitoring System</div>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% for category, message in messages %}
+<div class="alert alert-{{ category }}">{{ message }}</div>
+{% endfor %}
+{% endwith %}
+
+<form method="POST">
+<input name="username" class="form-control mt-3" placeholder="Username" required>
+<input name="password" type="password" class="form-control mt-3" placeholder="Password" required>
+<button class="btn w-100 mt-4">Login</button>
+</form>
+
+<a href="/register" class="d-block mt-3">Create Account</a>
+
+</div>
+
+</body>
+</html>
